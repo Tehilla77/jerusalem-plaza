@@ -13,14 +13,32 @@ export default function ContactForm() {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    // Simulate submission delay
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
-  };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+
+  try {
+    const res = await fetch("https://formspree.io/f/mykovngz", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(form),
+    });
+
+    if (res.ok) {
+      setSubmitted(true);
+    } else {
+      alert("שליחה נכשלה");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("שגיאה בשליחה");
+  }
+
+  setLoading(false);
+};
 
   return (
     <section id="contact" className="py-28 md:py-36 bg-white" dir="rtl">
